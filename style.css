@@ -1,0 +1,1151 @@
+:root {
+  --bg-body: #f4f6f9;
+  --bg-card: #ffffff;
+  --bg-header: #111827;
+  --text-main: #1f2937;
+  --text-sub: #6b7280;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --badge-video: #e11d48;
+  --badge-game: #7c3aed;
+  --badge-dev: #0284c7;
+  --border: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+code {
+  background-color: #f1f5f9;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  word-break: break-word;
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ヘッダー */
+.header {
+  background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+  color: #ffffff;
+  padding: 40px 0 36px;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.header-sub {
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: #93c5fd;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.header-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.header-title .alias {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #cbd5e1;
+}
+
+.header-desc {
+  font-size: 0.95rem;
+  color: #e2e8f0;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.header-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.header-btn:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.header-btn-outline {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.header-btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* タブナビゲーション */
+.tab-nav {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.tab-list {
+  display: flex;
+  list-style: none;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 4px;
+}
+
+.tab-list::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-list li {
+  flex: 1 0 auto;
+  min-width: 120px;
+}
+
+.tab-btn {
+  width: 100%;
+  padding: 15px 14px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.tab-btn:hover {
+  color: var(--accent);
+  background-color: #f8fafc;
+}
+
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* メインコンテンツ・タブパネル */
+.main {
+  padding: 40px 20px 60px;
+  min-height: 60vh;
+}
+
+.tab-panel {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  font-size: 1.4rem;
+  margin-bottom: 24px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+}
+
+/* ゲーム制作タブ：最上部メイン動画（フリーレン.mp4） */
+.featured-video-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 28px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.featured-video-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.featured-video-title {
+  font-size: 1.25rem;
+}
+
+.featured-video-player {
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #0f172a;
+  margin-bottom: 14px;
+}
+
+.featured-video-player video {
+  width: 100%;
+  max-height: 520px;
+  display: block;
+  background-color: #0f172a;
+}
+
+.featured-video-desc {
+  font-size: 0.92rem;
+  color: var(--text-sub);
+}
+
+/* ゲームを開く：大きくて目立つCTAバナー */
+.game-cta-banner {
+  background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #2563eb 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 26px 28px;
+  margin-bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: 0 10px 24px rgba(76, 29, 149, 0.25);
+}
+
+.game-cta-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.game-cta-text h3 {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.game-cta-text p {
+  font-size: 0.9rem;
+  color: #ede9fe;
+}
+
+.game-cta-text code {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.game-cta-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cta-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 28px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #3b0764;
+  background-color: #fde047;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-play-btn:hover {
+  background-color: #facc15;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+}
+
+.cta-github-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 20px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.cta-github-btn:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+/* 1つ1つの作品を見切れない形で表示するカード */
+.game-showcase-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 24px;
+}
+
+.game-work-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+.game-work-media {
+  background-color: #0f172a;
+  height: 240px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.work-img-fit {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+}
+
+.game-work-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* カードグリッド（実績用） */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-media iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  display: block;
+}
+
+.card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.badge-video { background-color: var(--badge-video); }
+.badge-game { background-color: var(--badge-game); }
+.badge-dev { background-color: var(--badge-dev); }
+
+.card-title {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: var(--text-sub);
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+/* 歩み・実績リスト */
+.milestone-list {
+  list-style: none;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 0.84rem;
+}
+
+.milestone-list li {
+  margin-bottom: 6px;
+  color: #334155;
+}
+
+.milestone-list li:last-child {
+  margin-bottom: 0;
+}
+
+.milestone-list span {
+  font-weight: 700;
+  color: var(--badge-video);
+  margin-right: 8px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.tag-list li {
+  background-color: #f1f5f9;
+  color: #475569;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.card-links {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-link:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+  text-decoration: none;
+}
+
+/* 映像・クリエイティブ実績カード内のボタンはYouTubeらしい赤系で強調 */
+#video .btn-link {
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+  box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);
+}
+
+#video .btn-link:hover {
+  background: linear-gradient(135deg, #be123c 0%, #9f1239 100%);
+  box-shadow: 0 6px 14px rgba(225, 29, 72, 0.35);
+}
+
+/* これで得た経験と力 */
+.takeaway-box {
+  margin-bottom: 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--badge-video);
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.takeaway-box-game {
+  border-left-color: var(--badge-game);
+}
+
+.takeaway-title {
+  font-size: 1.2rem;
+  margin-bottom: 18px;
+  color: var(--text-main);
+}
+
+.takeaway-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.takeaway-item {
+  background: #fff8fa;
+  border: 1px solid #ffe4ec;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.takeaway-item h4 {
+  font-size: 0.98rem;
+  color: #be123c;
+  margin-bottom: 8px;
+}
+
+.takeaway-item-game {
+  background: #f8f5ff;
+  border-color: #e9d5ff;
+}
+
+.takeaway-item-game h4 {
+  color: #6d28d9;
+}
+
+.takeaway-item p {
+  font-size: 0.88rem;
+  color: #374151;
+}
+
+/* ページ内ミニゲーム（じゃんけん・動物育成） */
+.mini-game-panel {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 14px;
+}
+
+.mini-game-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.jk-stage {
+  text-align: center;
+  padding: 12px 8px;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 12px;
+}
+
+.jk-prompt {
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.jk-enemy {
+  font-size: 2.2rem;
+  line-height: 1.2;
+  margin: 6px 0;
+}
+
+.jk-message {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  min-height: 1.4em;
+}
+
+.jk-controls,
+.zoo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.jk-hand-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.jk-hand-btn {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.jk-hand-btn:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: var(--accent);
+}
+
+.jk-hand-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mini-btn {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--text-main);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mini-btn:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: var(--accent);
+}
+
+.mini-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mini-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.mini-btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.zoo-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.zoo-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.mini-input {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 16px; /* iOS Safariでの入力時自動ズームを防止 */
+}
+
+.mini-log-box {
+  margin-top: 10px;
+  max-height: 140px;
+  overflow-y: auto;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.mini-log-box p {
+  margin-bottom: 4px;
+}
+
+.zoo-result-rank {
+  font-weight: 700;
+  color: var(--accent);
+  margin: 8px 0;
+}
+
+/* スキルタブ */
+.skills-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.skill-group {
+  background: var(--bg-card);
+  padding: 24px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.skill-group-title {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.skill-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.skill-item {
+  background: #f8fafc;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.skill-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.skill-level {
+  font-size: 0.75rem;
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.skill-detail {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+}
+
+.cert-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.cert-list li {
+  background: #f8fafc;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border-left: 3px solid var(--accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* プロフィールタブ */
+.profile-box {
+  background: var(--bg-card);
+  padding: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.profile-header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-name {
+  font-size: 1.5rem;
+}
+
+.profile-kana {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--text-sub);
+}
+
+.profile-affiliation {
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.profile-content h4 {
+  font-size: 1.05rem;
+  margin: 20px 0 10px;
+  color: var(--text-main);
+}
+
+.profile-content h4:first-child {
+  margin-top: 0;
+}
+
+.profile-content p {
+  font-size: 0.95rem;
+  color: #374151;
+  margin-bottom: 12px;
+}
+
+.profile-dl {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+
+.profile-dl dt {
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.profile-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.profile-links a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.profile-links a:hover {
+  text-decoration: underline;
+}
+
+/* フッター */
+.footer {
+  padding: 24px 0;
+  color: var(--text-sub);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.footer-bottom-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   スマホ・タブレット向けレスポンシブ調整
+========================================= */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .header {
+    padding: 26px 0 24px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .header-title {
+    font-size: 1.65rem;
+    line-height: 1.3;
+  }
+
+  .header-title .alias {
+    display: inline-block;
+    font-size: 0.95rem;
+  }
+
+  .header-desc {
+    font-size: 0.88rem;
+  }
+
+  .header-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .header-btn {
+    width: 100%;
+    padding: 11px 10px;
+    font-size: 0.84rem;
+    text-align: center;
+  }
+
+  /* タブバー：端までスワイプしやすく */
+  .tab-nav-container {
+    padding: 0;
+  }
+
+  .tab-list {
+    padding: 0 8px;
+    gap: 2px;
+  }
+
+  .tab-list li {
+    min-width: auto;
+  }
+
+  .tab-btn {
+    padding: 13px 12px;
+    font-size: 0.85rem;
+  }
+
+  .main {
+    padding: 24px 14px 44px;
+  }
+
+  .section-title {
+    font-size: 1.2rem;
+    margin-bottom: 18px;
+  }
+
+  /* 1列レイアウト化で横はみ出しを完全防止 */
+  .card-grid,
+  .game-showcase-list,
+  .takeaway-grid,
+  .skill-items,
+  .cert-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .takeaway-box,
+  .featured-video-box,
+  .skill-group {
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .takeaway-title {
+    font-size: 1.08rem;
+    margin-bottom: 14px;
+  }
+
+  .featured-video-title {
+    font-size: 1.1rem;
+  }
+
+  .game-cta-banner {
+    padding: 20px 16px;
+    margin-bottom: 20px;
+    gap: 16px;
+  }
+
+  .game-cta-text h3 {
+    font-size: 1.12rem;
+  }
+
+  .game-cta-buttons {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cta-play-btn,
+  .cta-github-btn {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 0.98rem;
+  }
+
+  .game-work-media {
+    height: 195px;
+    padding: 8px;
+  }
+
+  .card-body,
+  .game-work-body {
+    padding: 16px;
+  }
+
+  .card-title {
+    font-size: 1.05rem;
+  }
+
+  .card-links {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn-link {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 0.88rem;
+  }
+
+  /* ミニゲーム：スマホで親指操作しやすいレイアウト */
+  .jk-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #jk-start-btn {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .jk-hand-btns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: 100%;
+  }
+
+  .jk-hand-btn {
+    padding: 14px 6px;
+    font-size: 0.92rem;
+    text-align: center;
+  }
+
+  .zoo-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #zoo-start-btn {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .zoo-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .zoo-actions .mini-btn {
+    width: 100%;
+    padding: 11px 8px;
+    font-size: 0.82rem;
+  }
+
+  #zoo-reset-btn {
+    grid-column: 1 / -1;
+  }
+
+  /* プロフィール */
+  .profile-box {
+    padding: 18px 16px;
+  }
+
+  .profile-name {
+    font-size: 1.25rem;
+  }
+
+  .profile-kana {
+    display: block;
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+
+  .profile-dl {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .profile-dl dt {
+    margin-top: 10px;
+  }
+
+  .profile-links {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* フッター */
+  .footer-bottom-flex {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .footer-links {
+    gap: 12px;
+  }
+}
