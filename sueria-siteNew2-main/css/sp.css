@@ -1,0 +1,124 @@
+/* ーーーーーーーーーーーーー　　スマホにも対応させる
+ーーーーーーーーーーーーーーーー */
+
+@media screen and (max-width: 768px) {
+  .sp-nav {
+    position: fixed;
+    inset: 0;
+    background: rgba(233, 247, 251, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(-100%);
+    transition: 0.4s ease;
+    z-index: 2000;
+  }
+
+  .sp-nav.active {
+    transform: translateY(0);
+  }
+
+  .sp-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+  }
+
+  .sp-nav li {
+    margin: 28px 0;
+  }
+
+  .sp-nav a {
+    font-size: 24px;
+    font-weight: bold;
+    color: #034;
+    text-decoration: none;
+    letter-spacing: 0.1em;
+  }
+}
+@media screen and (max-width: 768px) {
+  /* ===== 共通 ===== */
+  body {
+    background-attachment: scroll;
+  }
+
+  .section {
+    margin: 40px 10px;
+    padding: 40px 20px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  /* ===== ヘッダー ===== */
+  .nav {
+    display: none;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    height: auto;
+    padding: 80px 20px;
+  }
+
+  .hero h2 {
+    font-size: 28px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about-flex {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* ===== カード系 ===== */
+  .card-wrap {
+    flex-direction: column;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  /* ===== 動画 ===== */
+  .video-flex {
+    justify-content: center;
+  }
+
+  .video-flex iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* ===== メンバーシップ ===== */
+  .membership-box {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .membership-img {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-card {
+    width: 100%;
+  }
+
+  /* ===== フッター ===== */
+  .footer-inner {
+    flex-direction: column;
+    gap: 30px;
+  }
+}
